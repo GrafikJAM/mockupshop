@@ -31,7 +31,12 @@
 /* Hovering anywhere in the list dims every name except the one under the
    cursor, which takes the accent colour (red on light, yellow on dark —
    same swap as the hero's "Get access" link). */
-.list:hover .link { opacity: 0.22; }
+/* On mouse devices every name sits dimmed by default and lights up under
+   the cursor. Touch screens (no hover) keep full-strength names so the list
+   stays readable. */
+@media (hover: hover) {
+  .list .link { opacity: 0.22; }
+}
 .list:hover .link.linkActive,
 .list .link:hover { opacity: 1; color: var(--accent-red); }
 :global([data-theme="dark"]) .list:hover .link.linkActive,
